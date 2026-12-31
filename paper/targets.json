@@ -1,0 +1,13 @@
+{
+ "_source": "The submitted paper (sections 3 to 5, Exhibits 2, 3, 5 and 6), the deck and the dashboard description. All stay local.",
+ "submitted": {
+  "n_obs": 1224378, "n_etfs": 2259, "trading_days": 489, "obs_per_etf": 542,
+  "risk_mean": 7.17, "risk_sd": 2.43, "risk_median": 7.63, "risk_p25": 4.94, "risk_p75": 9.50,
+  "reward_mean": 2.79, "reward_sd": 2.68, "reward_median": 3.06, "reward_p25": 0.00, "reward_p75": 4.82,
+  "rr_mean_paper": 0.39, "rr_mean_dashboard": 0.45, "pearson_r": 0.0082,
+  "q_low_reward_high_risk": 0.553, "q_low_reward_low_risk": 0.214, "q_high_reward_low_risk": 0.043, "q_high_reward_high_risk": 0.190,
+  "component_means": {"risk_volatility": 5.11, "risk_deviation": 5.00, "risk_liquidity": 5.03, "risk_efficiency": 4.98, "risk_structure": 4.00, "risk_country": 3.49},
+  "top_rr": {"ZJPN": 2.160, "IDHD": 1.669, "IHI": 1.639, "XLF": 1.602, "PBDM": 1.590, "VTWO": 1.543, "VONV": 1.542, "DHVW": 1.514, "FPE": 1.490, "PFXF": 1.489},
+  "tier_shares_approx": {"Low": 0.05, "Medium": 0.13, "High": 0.25, "Very High": 0.57}
+ }
+}

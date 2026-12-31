@@ -1,0 +1,43 @@
+project:
+  course: UT Dallas MS FinTech, Spring 2026 (FTEC 6V99 Credit Markets case presentation; the paper itself names no course)
+  status: rebuilt after submission
+  submitted: >
+    A paper, a 17-slide deck with a speaker script and a four-page Power BI dashboard on ETFG risk and reward scores
+    from WRDS. It described the score distributions, a pooled correlation, quadrants at 5.0 and a top-10 list by
+    reward-to-risk ratio, and recommended screening ETFs on that ratio. It never checked the scores against what the
+    funds did afterwards.
+
+data:
+  file: data/etfg_analytics.csv          # WRDS etfg.analytics extract used by the paper; licensed, never committed
+  sha256: c0dd4e56d95a620690ab89001325108d5f0b67067deabd12f3035ce2adac768e
+  score_cols: [risk_total_score, reward_score, quant_total_score]
+  components: [risk_volatility, risk_deviation, risk_country, risk_structure, risk_liquidity, risk_efficiency]
+  quadrant_cut: 5.0                      # the paper's midpoint
+  rr_screen: 1.0                         # the paper's recommended screen
+
+prices:
+  source: yfinance daily adjusted closes
+  start: "2023-12-01"
+  end: "2026-04-06"                      # the month after the last formation month (February 2026)
+
+analysis:
+  formation: last ETFG date of each month, January 2024 to February 2026
+  horizon: the next calendar month
+  min_days: 15                           # trading days with prices needed in the outcome month
+  risk_test: monthly Spearman rank correlation of risk score with next-month realized volatility; Fama-MacBeth
+    regression of next-month volatility on trailing one-month volatility and the risk score
+  reward_test: monthly Spearman rank correlation of reward score (and quant total score) with next-month return;
+    equal-weight quintile portfolios, top minus bottom
+  screen_test: equal-weight ETFs with reward-to-risk above 1.0 minus the equal-weight universe
+  newey_west_lags: 3
+  composite_test: OLS of risk_total_score on its six components across all ETF-days
+
+claims:
+  c1: {text: "The extract reproduces the paper's mean risk score 7.17 and mean reward score 2.79", blind: false}
+  c2: {text: "The pooled Pearson correlation of risk and reward rounds to the paper's 0.0082", blind: false}
+  c3: {text: "The panel covers 489 trading days, as the paper states", blind: false}
+  c4: {text: "Higher risk scores go with higher next-month volatility (mean monthly rank correlation > 0, t > 2)", blind: true}
+  c5: {text: "The risk score predicts next-month volatility beyond trailing one-month volatility (Fama-MacBeth t > 2)", blind: true}
+  c6: {text: "The top reward quintile beats the bottom quintile in next-month return (t > 2)", blind: true}
+  c7: {text: "ETFs with reward-to-risk above 1.0 beat the equal-weight universe next month (t > 2)", blind: true}
+  c8: {text: "The six risk components explain at least 80% of the composite risk score's variance (linear R-squared)", blind: true}
